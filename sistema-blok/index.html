@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Целостная система</title>
+<style>body{margin:0;}</style>
+</head>
+<body>
+<!-- ===== БЛОК «ЦЕЛОСТНАЯ СИСТЕМА» — вставь целиком в свой лендинг ===== -->
+<section class="sys">
+  <style>
+    .sys{
+      background:linear-gradient(160deg,#3B2218 0%,#5A3325 100%);
+      padding:56px 20px;
+      font-family:'Segoe UI',Arial,sans-serif;
+    }
+    .sys__wrap{max-width:1100px;margin:0 auto;}
+    .sys__title{
+      color:#FBF4EE;text-align:center;
+      font-size:clamp(26px,4vw,38px);line-height:1.2;
+      margin:0 0 12px;font-weight:700;
+    }
+    .sys__lead{
+      color:#F2D9C4;text-align:center;
+      font-size:clamp(16px,2.2vw,19px);line-height:1.5;
+      max-width:680px;margin:0 auto 40px;
+    }
+    .sys__steps{
+      list-style:none;margin:0;padding:0;
+      display:grid;grid-template-columns:repeat(5,1fr);gap:18px;
+    }
+    .sys__card{
+      position:relative;border-radius:20px;padding:22px 16px 24px;
+      display:flex;flex-direction:column;gap:8px;
+      box-shadow:0 10px 24px rgba(0,0,0,.28);
+    }
+    .sys__num{
+      width:38px;height:38px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;font-size:18px;
+      background:rgba(255,255,255,.25);
+    }
+    .sys__name{font-size:19px;font-weight:700;line-height:1.2;margin:4px 0 0;}
+    .sys__text{font-size:15px;line-height:1.45;margin:0;}
+
+    .c1{background:linear-gradient(160deg,#E04585,#B02A61);color:#fff;}
+    .c2{background:linear-gradient(160deg,#E5804F,#BC5628);color:#fff;}
+    .c3{background:linear-gradient(160deg,#F7CB84,#E4A754);color:#3B2218;}
+    .c3 .sys__num{background:rgba(59,34,24,.15);}
+    .c4{background:linear-gradient(160deg,#9A4377,#6E2756);color:#fff;}
+    .c5{background:linear-gradient(160deg,#FFF6EE,#F2DCC8);color:#3B2218;}
+    .c5 .sys__num{background:rgba(59,34,24,.15);}
+
+    /* стрелочки между карточками (на компьютере) */
+    .sys__card:not(:last-child)::after{
+      content:"➜";position:absolute;right:-17px;top:50%;
+      transform:translateY(-50%);
+      color:#F7CB84;font-size:20px;z-index:2;
+    }
+
+    .sys__foot{
+      color:#FBF4EE;text-align:center;
+      font-size:clamp(17px,2.4vw,21px);font-weight:600;
+      margin:36px auto 0;max-width:680px;line-height:1.4;
+    }
+
+    /* планшет и телефон: карточки в столбик */
+    @media (max-width:900px){
+      .sys__steps{grid-template-columns:1fr;gap:26px;}
+      .sys__card:not(:last-child)::after{
+        content:"⬇";right:auto;left:50%;top:auto;bottom:-24px;
+        transform:translateX(-50%);
+      }
+    }
+  </style>
+
+  <div class="sys__wrap">
+    <h2 class="sys__title">Не набор упражнений, а целостная система</h2>
+    <p class="sys__lead">
+      В интернете можно найти отдельные видео. Но тело работает как единое целое,
+      поэтому в программе всё выстроено в одну цепочку.
+    </p>
+
+    <ol class="sys__steps">
+      <li class="sys__card c1">
+        <div class="sys__num">1</div>
+        <h3 class="sys__name">Нейроразминка</h3>
+        <p class="sys__text">Настраивает баланс мозга и нервной системы. Тело готово к работе.</p>
+      </li>
+      <li class="sys__card c2">
+        <div class="sys__num">2</div>
+        <h3 class="sys__name">Дыхание и диафрагма</h3>
+        <p class="sys__text">Основа, на которой держится всё остальное. Уходит лишнее напряжение.</p>
+      </li>
+      <li class="sys__card c3">
+        <div class="sys__num">3</div>
+        <h3 class="sys__name">Ось тела</h3>
+        <p class="sys__text">Валик и мячик выстраивают осанку и возвращают лёгкость спине.</p>
+      </li>
+      <li class="sys__card c4">
+        <div class="sys__num">4</div>
+        <h3 class="sys__name">Тазовое дно</h3>
+        <p class="sys__text">Бережная работа с мышцами в правильной последовательности.</p>
+      </li>
+      <li class="sys__card c5">
+        <div class="sys__num">5</div>
+        <h3 class="sys__name">Закрепление</h3>
+        <p class="sys__text">Короткое задание и дневник ощущений, чтобы результат остался.</p>
+      </li>
+    </ol>
+
+    <p class="sys__foot">Ты не собираешь программу по кусочкам. Ты просто идёшь по готовому пути.</p>
+  </div>
+</section>
+<!-- ===== КОНЕЦ БЛОКА ===== -->
+
+</body>
+</html>
