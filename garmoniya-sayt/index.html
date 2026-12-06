@@ -203,9 +203,11 @@ section{padding:clamp(56px,8vw,104px) 0}
 
 <!-- ПРОГРАММА -->
 <style>
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);margin-top:44px;align-items:start}
-.wks{display:flex;flex-direction:column;gap:22px}
-.wk{display:flex;flex-direction:column;gap:14px;padding:28px;transition:box-shadow .4s,transform .4s,border-color .4s}
+.story{margin-top:44px}
+.wks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.wks{grid-template-columns:1fr}}
+.wk{display:flex;flex-direction:column;gap:14px;padding:28px}
+.wk .res{margin-top:auto}
 .wk.on{border-color:#FFE3A6;box-shadow:0 0 0 2px rgba(255,79,134,.55),0 0 46px -4px rgba(255,79,134,.55),0 22px 44px -22px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.4)}
 .wk .row{display:flex;align-items:baseline;gap:14px}
 .wk .num{font-family:var(--serif);font-weight:700;font-size:72px;line-height:.8;color:var(--rose)}
@@ -238,10 +240,10 @@ section{padding:clamp(56px,8vw,104px) 0}
   <div class="wrap">
     <p class="eyebrow">Программа</p>
     <h2 class="h2">Шесть недель <em>шаг за шагом</em></h2>
-    <p class="sub">Листай вниз: тело покажет, с какой зоной мы работаем на этой неделе.</p>
+    
     <div class="story">
       <div class="wks" id="wks">
-        <article class="card wk on" data-i="1"><div class="row"><span class="num">1</span><span class="wn">Неделя</span></div><h3>Пробуждение</h3><ul>
+        <article class="card wk" data-i="1"><div class="row"><span class="num">1</span><span class="wn">Неделя</span></div><h3>Пробуждение</h3><ul>
           <li>Нейрогимнастика будит мозг</li><li>Постановка языка: осанка, дыхание, овал лица</li><li>Самомассаж шеи, плеч и головы с проработкой глубоких фасций</li><li>Валик для лёгкости и ясности головы</li><li>Находишь и чувствуешь мышцы тазового дна</li></ul>
           <div class="res"><b>Итог</b>Лёгкость в шее и плечах, уходит головная боль от напряжения, дышится носом.</div>
           <p class="meth"><span>Методичка:</span> «Карта твоего МТД» и бонус-гайд от головной боли</p></article>
@@ -265,10 +267,6 @@ section{padding:clamp(56px,8vw,104px) 0}
           <li>Нейрогимнастика, самомассаж и женская гимнастика в один поток</li><li>Практика на 5, 15 и 40 минут под твой день и состояние</li><li>Работа с конкретной болью</li><li>Полный комплекс женской гимнастики</li></ul>
           <div class="res"><b>Итог</b>У тебя личная практика, которую можно проходить самой в любое время.</div>
           <p class="meth"><span>Методичка:</span> «Твой личный протокол»</p></article>
-      </div>
-      <div class="sticky">
-        <div class="stage" id="storyStage"><canvas id="cvStory" aria-label="3D-модель тела: зона недели"></canvas>
-          <div class="cap"><small id="capK">Неделя 1</small><b id="capT">Пробуждение</b></div></div>
       </div>
     </div>
   </div>
@@ -831,7 +829,6 @@ function zoneAtPoint(v,e){
 }
 
 var vHero=makeView(document.getElementById('cvHero'),{baseYaw:.15,sweep:.55});
-var vStory=makeView(document.getElementById('cvStory'),{baseYaw:.3,sweep:.12});
 var vZone=makeView(document.getElementById('cvZone'),{baseYaw:.25,sweep:.05,onTap:function(e,v){ var z=zoneAtPoint(v,e); if(z) setZone(z); }});
 if(vHero){ vHero.light={mode:'idle',ids:[]}; goTo(vHero,'full'); }
 
@@ -889,31 +886,6 @@ function setZone(k){
 }
 setZone('head');
 
-/* ---------- недели: тело следует за прокруткой ---------- */
-var WEEKS={
-  1:{n:'Пробуждение',cam:'head',light:{mode:'set',ids:ZONE_IDS.head,cy:CAMS.head.t[1]}},
-  2:{n:'Раскрытие',cam:'chest',light:{mode:'set',ids:ZONE_IDS.chest,cy:CAMS.chest.t[1]}},
-  3:{n:'Центр',cam:'core',light:{mode:'set',ids:ZONE_IDS.core.concat(ZONE_IDS.pelvis),cy:CAMS.core.t[1]}},
-  4:{n:'Опора',cam:'legs',light:{mode:'set',ids:ZONE_IDS.legs,cy:CAMS.legs.t[1]}},
-  5:{n:'Продвинутые техники',cam:'full',light:{mode:'wave',ids:[]}},
-  6:{n:'Сборка: твоя система',cam:'full',light:{mode:'all',ids:[]}}
-};
-var cards=[].slice.call(document.querySelectorAll('.wk')), capK=document.getElementById('capK'), capT=document.getElementById('capT');
-function setWeek(i){
-  var w=WEEKS[i]; if(!w) return;
-  cards.forEach(function(c){ c.classList.toggle('on',+c.getAttribute('data-i')===i); });
-  capK.textContent='Неделя '+i; capT.textContent=w.n;
-  if(vStory){ vStory.light=w.light; goTo(vStory,w.cam); }
-}
-setWeek(1);
-var narrow=window.matchMedia('(max-width:900px)');
-function obsWeeks(){
-  var io=new IntersectionObserver(function(en){
-    en.forEach(function(e){ if(e.isIntersecting) setWeek(+e.target.getAttribute('data-i')); });
-  },{rootMargin:narrow.matches?'-45% 0px -40% 0px':'-42% 0px -42% 0px'});
-  cards.forEach(function(c){ io.observe(c); });
-}
-obsWeeks();
 })();
 </script>
 </body>
