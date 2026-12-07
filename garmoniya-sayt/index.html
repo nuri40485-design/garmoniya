@@ -671,6 +671,88 @@ function node(id,p,r,parent){
 
 /* ---------- articulated legs ---------- */
 const legs=[];
+const feetRigs = [];
+/* ---------- articulated foot: bones, toes, fascia, short muscles ---------- */
+const footSkinMat = skinMat.clone();
+const TENDON = new T.Color(0xEBDDC6);
+const bandList = [];
+function band(id, parent, oa, la, ob, lb, r, flat){
+  const g = spindleGeo(V(0,0,0), V(0,1,0), [r*.55, r*.95, r, r*.95, r*.55], flat||1, 14);
+  const m = new T.Mesh(g, muscleMat()); tag(m,'muscle'); reg(id,'muscle',m); parent.add(m);
+  if(parts[id]) parts[id].tendon = true;
+  bandList.push({m, parent, oa, la, ob, lb}); return m;
+}
+const _ba = V(0,0,0), _bb = V(0,0,0), _bd = V(0,0,0);
+function bandsUpdate(){
+  bandList.forEach(b=>{
+    _ba.copy(b.la); b.oa.localToWorld(_ba); b.parent.worldToLocal(_ba);
+    _bb.copy(b.lb); b.ob.localToWorld(_bb); b.parent.worldToLocal(_bb);
+    _bd.copy(_bb).sub(_ba); const L = Math.max(_bd.length(), 1e-4);
+    b.m.position.copy(_ba).add(_bb).multiplyScalar(.5);
+    b.m.quaternion.setFromUnitVectors(UP, _bd.multiplyScalar(1/L));
+    b.m.scale.set(1, L, 1);
+  });
+}
+function fskin(a, b, radii, flat, par){
+  const m = new T.Mesh(spindleGeo(a, b, radii, flat, 28), footSkinMat);
+  place(m, a, b); m.renderOrder = 10; tag(m,'skin'); par.add(m); return m;
+}
+function fball(p, r, par, sx, sy, sz){
+  const m = new T.Mesh(new T.SphereGeometry(r, 16, 12), footSkinMat);
+  m.position.copy(p); m.scale.set(sx||1, sy||1, sz||1); m.renderOrder = 10; tag(m,'skin'); par.add(m); return m;
+}
+// toe sizes: [proximal, middle, distal] lengths and radius; the big toe has two phalanges
+const TOE_DEF = [
+  {n:2, L:[.030,.024],      r:.0108},
+  {n:3, L:[.022,.013,.011], r:.0078},
+  {n:3, L:[.020,.012,.010], r:.0072},
+  {n:3, L:[.018,.011,.009], r:.0066},
+  {n:3, L:[.015,.009,.008], r:.0060}
+];
+function buildFoot(s, ft){
+  const xc = s*.008;                       // foot axis, relative to the ankle
+  const FP = V(xc, -.04, .056);            // forefoot hinge (midfoot)
+  const fore = new T.Group(); fore.position.copy(FP); ft.add(fore);
+  const rig = {s, ft, fore, toes:[]};
+  // rear and mid foot bones
+  knob(V(xc,-.05,-.036), .017, ft, .9, .85, 1.45);       // calcaneus
+  knob(V(xc,-.018,.002), .015, ft, .9, .75, 1.1);         // talus
+  knob(V(xc - s*.004,-.036,.03), .015, ft, 1.1, .6, 1.4); // navicular + cuneiforms
+  knob(V(xc + s*.012,-.044,.027), .013, ft, .9, .7, 1.4);   // cuboid
+  // forefoot: five metatarsals and the toes
+  TOE_DEF.forEach((def,i)=>{
+    const hx = s*(-.030 + .0148*i), bx = s*(-.017 + .0085*i);
+    const mtR = i===0 ? .0098 : .0068 - i*.0003;
+    bone(V(bx,0,-.002), V(hx,-.016,.045), mtR, fore);
+    const tg = new T.Group(); tg.position.set(hx,-.016,.045); tg.rotation.order = 'YXZ'; fore.add(tg);
+    const chain = [tg]; let prev = tg;
+    const rBone = def.r;
+    for(let j=0;j<def.n;j++){
+      const g = j===0 ? tg : new T.Group();
+      if(j>0){ g.position.set(0,0,def.L[j-1]); prev.add(g); chain.push(g); }
+      const len = def.L[j];
+      const taper = 1 - j*.13;
+      bone(V(0,0,0), V(0,0,len), rBone*.72*taper, g);
+      // soft tissue around each phalanx
+      const rs = rBone*taper;
+      fskin(V(0,0,-.001), V(0,0,len+.001), [rs*.86, rs*1.02, rs*1.0, rs*.94, rs*.86], j===0?.88:.8, g);
+      fball(V(0,0,len), rs*.9, g, 1, .86, 1);
+      prev = g;
+    }
+    rig.toes.push({chain, hx, def});
+  });
+  // skin: heel + midfoot, and the ball of the foot
+  fskin(V(xc,-.049,-.072), V(xc,-.046,.062), [.012,.03,.038,.039,.036,.034,.032], .6, ft);
+  fskin(V(0,-.002,-.006), V(0,-.002,.056), [.036,.046,.047,.045,.034], .36, fore).position.add(V(0,-.014,0));
+  // plantar aponeurosis: five slips heel -> base of every toe (they stretch when toes lift)
+  rig.toes.forEach(t=>{ band('plantar', ft, ft, V(xc,-.066,-.046), t.chain[0], V(0,-.013,-.002), .0036, .3); });
+  // short muscles of the sole
+  muscle('footmusc', V(xc,-.057,-.03), V(xc,-.058,.04), .011, .45, ft);
+  muscle('footmusc', V(xc - s*.022,-.048,-.034), V(xc - s*.028,-.053,.05), .009, .5, ft);
+  muscle('footmusc', V(xc + s*.022,-.05,-.03), V(xc + s*.032,-.055,.055), .008, .5, ft);
+  feetRigs.push(rig); return rig;
+}
+
 sym(s=>{
   const Hp=V(s*.09,.86,0), K=V(s*.085,.48,.005), A=V(s*.08,.075,0);
   const th=new T.Group(); th.position.copy(Hp); root.add(th);
@@ -690,15 +772,8 @@ sym(s=>{
   muscle('tibant',ls(V(s*.098,.44,.02)),ls(V(s*.075,.1,.03)),.014,1,sh);
   node('n_pop',ls(V(s*.085,.47,-.05)),.011,sh);
   knob(lf(A),.017,ft);
-  const fb=new T.Mesh(spindleGeo(lf(V(s*.08,.03,-.045)),lf(V(s*.095,.013,.16)),[.02,.026,.028,.022,.012],.5,16),boneMat()); place(fb,lf(V(s*.08,.03,-.045)),lf(V(s*.095,.013,.16))); tag(fb,'bone'); reg('bone','bone',fb); ft.add(fb);
-  const fs=new T.Mesh(spindleGeo(lf(V(s*.08,.036,-.055)),lf(V(s*.1,.02,.18)),[.028,.04,.043,.039,.03,.015],.55,32),skinMat); place(fs,lf(V(s*.08,.036,-.055)),lf(V(s*.1,.02,.18))); fs.renderOrder=10; tag(fs,'skin'); ft.add(fs);
-  muscle('plantar',lf(V(s*.08,.012,-.035)),lf(V(s*.095,.009,.135)),.019,.3,ft);
-  [[.072,.05,.0125],[.088,.042,.0092],[.103,.038,.0085],[.117,.033,.0078],[.129,.028,.007]].forEach(function(q){
-    var a=lf(V(s*q[0],.014,.165)), b=lf(V(s*(q[0]+.004),.012,.165+q[1]));
-    skin(a,b,[q[2]*1.1,q[2]*1.25,q[2]*1.15,q[2]*.85,q[2]*.5],.8,ft);
-    bone(a,b,q[2]*.55,ft);
-  });
-  ft.scale.set(1,1,.78);
+  buildFoot(s,ft);
+  band('achilles', sh, sh, ls(V(s*.081,.2,-.03)), ft, V(s*.008,-.042,-.064), .0058, 1);
   legs.push({s,up:th,mid:sh,ft,S:Hp,K,A,restU:K.clone().sub(Hp).normalize(),restF:A.clone().sub(K).normalize(),L1:Hp.distanceTo(K),L2:K.distanceTo(A)});
 });
 
@@ -745,6 +820,8 @@ sym(s=>{
   node('n_ing',V(s*.075,.84,.07)); node('n_ing',V(s*.098,.822,.064),.009);
 });
 node('n_cist',V(0,1.06,-.035),.014);
+scene.updateMatrixWorld(true); bandsUpdate();
+
 
 /* ---------- подсветка зон ---------- */
 var ZONE_IDS={
@@ -752,7 +829,8 @@ var ZONE_IDS={
   chest:['pec','intercostal','diaphragm','delt','bic','tri'],
   core:['transv','rectus','oblique','ql','erector','psoas','glute'],
   pelvis:['pelvic','glute'],
-  legs:['quad','adduct','hams','gastro','soleus','tibant','plantar']
+  legs:['quad','adduct','hams','gastro','soleus','tibant'],
+  feet:['plantar','footmusc','achilles','tibant']
 };
 root.updateMatrixWorld(true);
 var partY={}, MESHES=[];
@@ -778,7 +856,7 @@ function applyLight(L,t){
     r.mat.emissiveIntensity=r.e*(hot?(.62+.2*Math.sin(t*3)):.7);
     r.mat.opacity=r.o;
   }
-  var u=skinMat.uniforms.uOp; u.value+=((mode==='set'?.2:.55)-u.value)*.1;
+  var u=skinMat.uniforms.uOp; u.value+=((mode==='set'?.2:.55)-u.value)*.1; footSkinMat.uniforms.uOp.value=u.value;
   var gi=(mode==='set')?2.4+.8*Math.sin(t*3):0;
   glow.intensity+=(gi-glow.intensity)*.1;
   if(L.cy!==undefined) glow.position.y+=(L.cy-glow.position.y)*.1;
@@ -791,7 +869,8 @@ var CAMS={
   chest:{t:[0,1.26,0],dist:1.6,pitch:.05},
   core:{t:[0,1.03,0],dist:1.65,pitch:.05},
   pelvis:{t:[0,.88,0],dist:1.45,pitch:.06},
-  legs:{t:[0,.36,0],dist:2.7,pitch:.12}
+  legs:{t:[0,.36,0],dist:2.7,pitch:.12},
+  feet:{t:[0,.03,.06],dist:1.05,pitch:.5}
 };
 var views=[];
 function makeView(canvas,o){
@@ -826,7 +905,7 @@ function zoneAtPoint(v,e){
   for(var i=0;i<hits.length;i++){
     if(!hits[i].object.visible) continue;
     var y=root.worldToLocal(hits[i].point.clone()).y;
-    return y>1.36?'head':y>1.14?'chest':y>.95?'core':y>.78?'pelvis':'legs';
+    return y>1.36?'head':y>1.14?'chest':y>.95?'core':y>.78?'pelvis':y>.16?'legs':'feet';
   }
   return null;
 }
@@ -871,10 +950,14 @@ var ZONES=[
    t:'Сначала находишь и чувствуешь мышцы тазового дна. Потом учишься управлять ими отдельно от ягодиц и пресса. На третьей неделе выполняем стабилизацию таза, чтобы он держал тело надёжно. Женская гимнастика идёт через все шесть недель.',
    p:['Находишь мышцы тазового дна','Отдельно от ягодиц и пресса','Стабилизация таза','Карта твоего МТД','Женская гимнастика'],
    r:'Уверенный контроль мышц тазового дна, устойчивый таз, ощущение опоры в центре тела и спокойствие в повседневных движениях.'},
-  {k:'legs',chip:'Ноги и стопы',q:'«Ноги гудят, к вечеру обувь не налезает»',h:'Бёдра, голени, стопы',wk:'Неделя 4',
-   t:'В четвёртую неделю разбираем бёдра, голени и стопы, а ещё нейроупражнения с мячом. Свод стопы связан с тазом, поэтому работаем с ними как с одной цепью.',
-   p:['Самомассаж бёдер и голеней','Массаж стоп','Нейроупражнения с мячом','Связь стопы и таза'],
+  {k:'legs',chip:'Ноги',q:'«Ноги гудят, к вечеру обувь не налезает»',h:'Бёдра и голени',wk:'Неделя 4',
+   t:'В четвёртую неделю разбираем бёдра и голени, добавляем нейроупражнения с мячом. Ноги связаны с тазом, поэтому работаем с ними как с одной цепью.',
+   p:['Самомассаж бёдер','Самомассаж голеней','Нейроупражнения с мячом','Связь ног и таза'],
    r:'Лёгкость в ногах, меньше отёков, лучше кровообращение.'}
+  ,{k:'feet',chip:'Стопы',q:'«Стопы горят, к вечеру обувь не налезает»',h:'Стопы и пальчики',wk:'Неделя 4',
+   t:'Свод стопы связан с тазом, поэтому стопам отдельное внимание. Разминаем пальчики, подошвенную фасцию и короткие мышцы стопы, а мячик помогает расслабить их глубже.',
+   p:['Самомассаж пальчиков стоп','Подошвенная фасция','Короткие мышцы стопы','Связь стопы и таза'],
+   r:'Лёгкость в стопах, меньше отёков и устойчивая опора под всем телом.'}
 ];
 var zc=document.getElementById('zchips'), zi=document.getElementById('zinfo');
 ZONES.forEach(function(z){
