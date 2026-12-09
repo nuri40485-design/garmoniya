@@ -66,7 +66,7 @@ section{padding:clamp(56px,8vw,104px) 0}
   <div class="wrap">
     <a class="brand" href="#top">Гармония тела<small>Нури о женском</small></a>
     <nav class="nav" aria-label="Разделы">
-      <a href="#zony">Где тяжесть</a><a href="#programma">Программа</a><a href="#kak">Как проходит</a><a href="#nuri">Об авторе</a><a href="#faq">Вопросы</a><a href="#tarif">Участие</a>
+      <a href="#zony">Где тяжесть</a><a href="#programma">Программа</a><a href="#kak">Как проходит</a><a href="#nuri">Об авторе</a><a href="#rol">Моя роль</a><a href="#faq">Вопросы</a><a href="#tarif">Участие</a>
     </nav>
     <a class="btn main" href="#tarif">Записаться</a>
   </div>
@@ -105,6 +105,7 @@ section{padding:clamp(56px,8vw,104px) 0}
       <p class="salam">Ас-Саляму алейкум уа рахматуЛлахи уа баракатуху</p>
       <h1>Гармония тела</h1>
       <p class="lead">От постоянного напряжения к лёгкости тела за 6 недель</p>
+      <p class="salam" style="margin-top:6px">Забота сестры — сестре</p>
       <p class="text">Бережная система восстановления и заботы о женском здоровье своими руками. Дома, в своём темпе.</p>
       <ul class="chips">
         <li>6 недель</li><li>18 уроков</li><li>3 урока в неделю</li><li>Без видео с лицом</li>
@@ -340,6 +341,41 @@ section{padding:clamp(56px,8vw,104px) 0}
         <div class="card stat"><b>1000+</b><span>людей на личном приёме</span></div>
         <div class="card stat"><b>0 видео <small>с лицом</small></b><span>только 3D-атлас и голос</span></div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- МОЯ РОЛЬ -->
+<style>
+.role{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);margin-top:40px;align-items:stretch}
+.role .hadith{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:clamp(28px,4vw,48px);background:linear-gradient(150deg,rgba(245,201,122,.22),rgba(255,79,134,.2) 60%,rgba(90,35,128,.35))}
+.role .hadith .lbl{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.role .hadith blockquote{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(32px,4.2vw,54px);line-height:1.05;color:var(--pearl);text-wrap:balance}
+.role .hadith blockquote::before{content:"\201C";display:block;font-size:1.6em;line-height:.6;color:var(--gold)}
+.role .hadith cite{font-style:normal;color:var(--soft);font-size:16px}
+.role .mine{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:clamp(28px,4vw,44px)}
+.role .mine p{color:var(--soft);font-size:18px}
+.role .mine p.big{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,38px);line-height:1.1;color:var(--pearl);text-wrap:balance}
+.role .tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.role .tools li{list-style:none;padding:10px 18px;border-radius:999px;border:1.5px solid var(--gold);background:rgba(255,255,255,.1);font-weight:700;color:var(--pearl)}
+@media (max-width:900px){.role{grid-template-columns:1fr}}
+</style>
+<section id="rol">
+  <div class="wrap">
+    <p class="eyebrow">Моя роль</p>
+    <h2 class="h2">Я не исцеляю. Я <em>проявляю заботу</em></h2>
+    <div class="role">
+      <article class="card hadith">
+        <span class="lbl">Из хадиса</span>
+        <blockquote>Ты проявляющий заботу, а Врачеватель — Аллах</blockquote>
+        <cite>Слова Пророка ﷺ. Передал Абу Дауд</cite>
+      </article>
+      <article class="card mine">
+        <p class="big">Хочу быть сестрой, которая проявляет заботу о сестре по вере.</p>
+        <p>Исцеляет Аллах. А я помогаю бережно: сегодня через самомассаж, нейрогимнастику и работу с опорой тела.</p>
+        <ul class="tools"><li>Самомассаж</li><li>Нейрогимнастика</li><li>Опора тела</li></ul>
+        <p>Я продолжаю учиться лечению по Сунне, и программа будет расти вместе со мной, иншаллах. Сегодня я проявляю заботу сёстрам через самомассаж и гимнастику, а дальше, иншаллах, будет больше.</p>
+      </article>
     </div>
   </div>
 </section>
