@@ -154,7 +154,8 @@ body.clean .app{grid-template-columns:1fr}
 .pearls5{display:flex;justify-content:space-between;gap:6px;margin:6px 0 4px}
 .pearls5 button{border:0;background:none;padding:0;width:52px;height:52px;display:grid;place-items:center;cursor:pointer}
 .pearls5 span{width:40px;height:40px;border-radius:50%;background:rgba(60,40,45,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 -3px 8px rgba(60,40,45,.12),0 0 0 1.5px rgba(60,40,45,.32);transition:all .25s}
-.pearls5 button.on span{background:radial-gradient(circle at 30% 24%,#fff 0%,#FCFEFF 16%,#F0F5FA 42%,#DDE7F0 66%,#C3D0DD 88%,#AFBECE 100%);box-shadow:inset 0 2px 4px #fff,inset 0 -8px 14px rgba(120,140,160,.35),0 0 20px rgba(226,244,255,.95),0 0 0 1.5px var(--gold)}
+@keyframes pg{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.pearls5 button.on span{background:radial-gradient(circle at 32% 26%,#fff 0%,#FFE9A8 18%,#FFC15E 45%,#F2708A 78%,#D63C68 100%);box-shadow:inset 0 2px 4px rgba(255,255,255,.9),inset 0 -6px 12px rgba(160,30,70,.35),0 0 18px rgba(255,150,120,.85),0 0 0 1.5px #E0A040;animation:pg 2.4s ease-in-out infinite}
 .feeltxt{font-family:var(--serif);font-size:20px;line-height:1.3;min-height:1.4em;color:var(--ink);margin:8px 0 0}
 .closing{font-family:var(--serif);font-style:italic;font-size:17px;color:var(--muted);margin-top:14px}
 
@@ -699,9 +700,9 @@ body.dk-run .vstart.on{display:grid}
       </div>
       <div class="spacer"></div>
       <div class="grp" role="group" aria-label="Вид">
-        <button class="tg" data-view="front">Анфас</button>
-        <button class="tg" data-view="side">Профиль</button>
-        <button class="tg" data-view="backfull">Спина</button>
+        <button class="tg" data-view="nkAll">Анфас</button>
+        <button class="tg" data-view="nkAllL">Профиль</button>
+        <button class="tg" data-view="nkAllBack">Спина</button>
         <button class="tg" id="autoBtn" aria-pressed="false">Вращать</button>
       </div>
       <div class="grp keep" role="group" aria-label="Запись">
@@ -709,16 +710,7 @@ body.dk-run .vstart.on{display:grid}
         <button class="tg" id="cleanBtn" aria-pressed="false">Чистый кадр</button>
       </div>
     </div>
-    <div class="bar bottom">
-      <div class="legend">
-        <span><i style="background:var(--rose)"></i>Работает</span>
-        <span><i style="background:var(--jade)"></i>Лимфа и узлы</span>
-        <span><i style="background:var(--gold)"></i>Стрелки и оси — куда вести руки</span>
-        <span><i style="background:#FF4D5E"></i>Не давим</span>
-      </div>
-      <div class="hint">Потяните — вращать · колесо или два пальца — приблизить · нажмите на мышцу</div>
-    </div>
-  </main>
+</main>
 
   <aside class="info" id="info" aria-live="polite"></aside>
 </div>
@@ -751,8 +743,7 @@ const ITEMS = [
  {id:'n0', sect:'Гайд · Самомассаж шеи', num:'0', title:'Прежде чем начать', eyebrow:'Гайд', meta:['5 минут · сидя','8 точек'], lay:'sit', cam:'nkAll', tour:[[0,'nkAll'],[9,'nkAllL'],[18,'nkAllBack'],[27,'nkAllR']], tourLen:36,
   parts:['subocc','z_mast','scm','z_c7','trap_u'], noNote:true,
   lead:'Главное правило: никаких резких движений и сильной боли. Мышцы шеи очень чувствительные, поэтому разминаем плавно и бережно.',
-  rules:[['Поза','сидим с прямой спиной, плечи опущены и расслаблены'],['Дыхание','дышим ровно и глубоко, на больном месте дыхание не задерживаем'],['Сила нажатия','ощутимо, но комфортно: по шкале боли от 1 до 10 это 3–4 балла']],
-  labels:[{p:[0,1.512,-.098],t:'1',left:1},{p:[.078,1.545,-.018],t:'2'},{p:[-.078,1.545,-.018],t:'3',left:1},{p:[.07,1.47,.012],t:'4'},{p:[-.07,1.47,.012],t:'5',left:1},{p:[0,1.395,-.075],t:'6',left:1},{p:[.12,1.438,-.03],t:'7'},{p:[-.12,1.438,-.03],t:'8',left:1}]},
+  rules:[['Поза','сидим с прямой спиной, плечи опущены и расслаблены'],['Дыхание','дышим ровно и глубоко, на больном месте дыхание не задерживаем'],['Сила нажатия','ощутимо, но комфортно: по шкале боли от 1 до 10 это 3–4 балла']]},
 
  {id:'n1', num:'1', title:'Основание черепа', eyebrow:'Точка 1', meta:['30 секунд'], lay:'sit', cam:'nkSub', tour:[[0,'nkSub'],[9,'nkSubL'],[18,'nkSub'],[27,'nkSubR'],[36,'nkSub']], tourLen:45, hands:'n1', parts:['subocc'], arrows:'n1', nod:.12,
   lead:'Подушечками пальцев обеих рук нажимаем в мягкое углубление под костным бугром и делаем медленные круги на месте.',
@@ -975,6 +966,11 @@ const callosum=new T.Mesh(new T.SphereGeometry(.011,14,10),new T.MeshBasicMateri
 const neckSkinM=skin(V(0,1.39,-.008),V(0,1.52,-.01),[.06,.05,.046,.045,.05],1);
 sym(s=>{ zpad('z_mast',s*.85,-.45,-.3,.014,.014); });
 { const m=new T.Mesh(new T.SphereGeometry(1,28,18),muscleMat()); m.scale.set(.016,.016,.005); m.position.set(0,1.392,-.064); tag(m,'muscle'); reg('z_c7','muscle',m); root.add(m); }
+
+const HOT=[[0,1.512,-.098],[.078,1.545,-.018],[-.078,1.545,-.018],[.07,1.47,.012],[-.07,1.47,.012],[0,1.395,-.075],[.12,1.438,-.03],[-.12,1.438,-.03]];
+const hotBeads=[], hotHits=[];
+HOT.forEach((q,i)=>{ const b=new T.Mesh(new T.SphereGeometry(.0085,16,12),new T.MeshBasicMaterial({color:0xFFD27A,transparent:true,opacity:.95,depthTest:false})); b.position.set(q[0],q[1],q[2]); b.renderOrder=40; root.add(b); hotBeads.push(b);
+  const h=new T.Mesh(new T.SphereGeometry(.03,10,8),new T.MeshBasicMaterial({visible:false})); h.position.copy(b.position); h.userData.zone=i+1; root.add(h); hotHits.push(h); });
 
 /* ---------- spine ---------- */
 const cervMeshes=[];
@@ -1550,7 +1546,7 @@ function renderInfo(i){
   if(it.mistake) h+='<div class="sec"><h3>'+H.mistake+'</h3><p>'+esc(it.mistake)+'</p></div>';
   if(it.safety) h+='<div class="sec"><h3>'+H.safety+'</h3><p>'+esc(it.safety)+'</p></div>';
   if(it.hands) h+='<div class="tbox" id="tbox"><div class="tn" id="tNum">0:30</div><div class="tm"><div class="tbar"><i id="tBar"></i></div><div class="tl" id="tLab">Нажмите «Старт» и повторяйте за моделью</div></div><button id="tBtn" type="button">Старт</button></div>';
-  if(it.pearls) h+='<div class="sec"><h3>Как ощущения после практики</h3><div class="pearls5" id="pearls">'+[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" aria-label="Уровень '+n+'"><span></span></button>').join('')+'</div><p class="feeltxt" id="feelTxt">Отметьте жемчужину, когда закончите.</p><p class="closing">ДжазакуннаЛлаху хайран. БаракаЛлаху фикунна!</p></div>';
+  if(it.pearls) h+='<div class="sec"><h3>Как ощущения после практики</h3><div class="pearls5" id="pearls">'+[1,2,3,4,5].map(n=>'<button type="button" data-n="'+n+'" aria-label="Уровень '+n+'"><span></span></button>').join('')+'</div><p class="feeltxt" id="feelTxt">Отметьте жемчужину, когда закончите.</p><p class="closing">БаракаЛлаху фики!</p></div>';
   if(it.quote) h+='<div class="sec"><p class="quote">'+esc(it.quote.t)+'<small>'+esc(it.quote.s)+'</small></p></div>';
   h+='<div class="pager"><button id="prevBtn"'+(i===0?' disabled':'')+'>← Назад</button><button id="nextBtn"'+(i===ITEMS.length-1?' disabled':'')+'>Дальше →</button></div>';
   info.innerHTML=h;
@@ -1572,8 +1568,9 @@ function select(i){
   setAuto(!!current.auto && !reduceMotion);
   if(current.lymph) setLayer('lymph',true);
   if(current.axis!==undefined){ setLayer('axis',!!current.axis); axisAuto=true; } else if(axisAuto){ setLayer('axis',false); axisAuto=false; }
-  applyVisibility();
+  applyVisibility(); markHot();
 }
+function markHot(){ hotBeads.forEach((m,i)=>{ const on=!!(current&&current.id==='n'+(i+1)); m.scale.setScalar(on?1.9:1); m.material.color.set(on?0xFF6F88:0xFFD27A); }); }
 function applyVisibility(){ Object.keys(layers).forEach(l=>{ layers[l].forEach(m=>m.visible=layerOn[l]); }); brainG.visible=!!(current&&current.neuro); }
 function setLayer(l,on){ layerOn[l]=on; document.querySelectorAll('[data-layer="'+l+'"]').forEach(b=>b.setAttribute('aria-pressed',String(on))); applyVisibility(); }
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer,!layerOn[b.dataset.layer])));
@@ -1614,8 +1611,9 @@ const ray=new T.Raycaster(), mouse=new T.Vector2(), tip=document.getElementById(
 function pickables(){ const out=[]; for(const id in parts){ if(id==='bone') continue; parts[id].meshes.forEach(m=>{ let vis=m.visible, o=m; while(o&&vis){ o=o.parent; if(o&&!o.visible) vis=false; } if(vis && m.material.opacity>.3) out.push(m); }); } return out; }
 function pick(e,tap){
   const r=canvas.getBoundingClientRect(); mouse.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);
-  ray.setFromCamera(mouse,camera); const hit=ray.intersectObjects(pickables(),false)[0];
-  if(hit){ const id=hit.object.userData.part; tip.textContent=NAMES[id]||id; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; tip.classList.add('on'); if(tap){ flash={id,until:performance.now()+1500}; clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.classList.remove('on'),2200); } }
+  ray.setFromCamera(mouse,camera); const zh=ray.intersectObjects(hotHits,false)[0]; if(zh){ canvas.style.cursor='pointer'; if(tap){ stopPlay(); select(zh.object.userData.zone); } return; } canvas.style.cursor='';
+  const hit=ray.intersectObjects(pickables(),false)[0];
+  if(hit){ const id=hit.object.userData.part; tip.textContent=NAMES[id]||id; tip.style.left=(e.clientX-r.left)+'px'; tip.style.top=(e.clientY-r.top)+'px'; if(tap){ flash={id,until:performance.now()+1500}; clearTimeout(tipTimer); tipTimer=setTimeout(()=>tip.classList.remove('on'),2200); } }
   else if(!tap) tip.classList.remove('on');
 }
 function hover(e){ if(e.pointerType!=='mouse') return; const n=performance.now(); if(n-lastHover<60) return; lastHover=n; pick(e,false); }
