@@ -804,6 +804,10 @@ const ITEMS = [
   lead:'Остановитесь на минуту и обратите внимание: стало ли легче в шее и плечах?'}
 ];
 
+{ const LP=[[0,1.512,-.098],[.078,1.545,-.018],[-.078,1.545,-.018],[.07,1.47,.012],[-.07,1.47,.012],[0,1.395,-.075],[.12,1.438,-.03],[-.12,1.438,-.03]];
+  ITEMS.forEach(it=>{ if(it.id==='n0') it.labels=LP.map((p,i)=>({p,t:String(i+1),left:p[0]<0?1:0})); else { const m=/^n([1-8])$/.exec(it.id); if(m){ const p=LP[+m[1]-1]; it.labels=[{p,t:it.num+' · '+it.title,left:p[0]<0?1:0}]; } } });
+}
+
 ITEMS.forEach(it=>{ if(!it.dur) it.dur=it.hands?14:10; });
 ITEMS.forEach(it=>{
   it.h=Object.assign({feel:'Что заметить',move:'Как двигаться',easy:'Если трудно',mistake:'Частая ошибка',safety:'Бережно'},it.h||{});
@@ -968,9 +972,10 @@ sym(s=>{ zpad('z_mast',s*.85,-.45,-.3,.014,.014); });
 { const m=new T.Mesh(new T.SphereGeometry(1,28,18),muscleMat()); m.scale.set(.016,.016,.005); m.position.set(0,1.392,-.064); tag(m,'muscle'); reg('z_c7','muscle',m); root.add(m); }
 
 const HOT=[[0,1.512,-.098],[.078,1.545,-.018],[-.078,1.545,-.018],[.07,1.47,.012],[-.07,1.47,.012],[0,1.395,-.075],[.12,1.438,-.03],[-.12,1.438,-.03]];
-const hotBeads=[], hotHits=[];
-HOT.forEach((q,i)=>{ const b=new T.Mesh(new T.SphereGeometry(.0085,16,12),new T.MeshBasicMaterial({color:0xFFD27A,transparent:true,opacity:.95,depthTest:false})); b.position.set(q[0],q[1],q[2]); b.renderOrder=40; root.add(b); hotBeads.push(b);
-  const h=new T.Mesh(new T.SphereGeometry(.03,10,8),new T.MeshBasicMaterial({visible:false})); h.position.copy(b.position); h.userData.zone=i+1; root.add(h); hotHits.push(h); });
+const hotBeads=[], hotHalos=[], hotHits=[];
+HOT.forEach((q,i)=>{ const b=new T.Mesh(new T.SphereGeometry(.014,20,14),new T.MeshBasicMaterial({color:0xFFD27A,transparent:true,opacity:.98,depthTest:false})); b.position.set(q[0],q[1],q[2]); b.renderOrder=40; root.add(b); hotBeads.push(b);
+  const ha=new T.Mesh(new T.SphereGeometry(.014,20,14),new T.MeshBasicMaterial({color:0xFFE6A8,transparent:true,opacity:.4,depthTest:false,depthWrite:false})); ha.position.copy(b.position); ha.renderOrder=39; root.add(ha); hotHalos.push(ha);
+  const h=new T.Mesh(new T.SphereGeometry(.036,10,8),new T.MeshBasicMaterial({visible:false})); h.position.copy(b.position); h.userData.zone=i+1; root.add(h); hotHits.push(h); });
 
 /* ---------- spine ---------- */
 const cervMeshes=[];
@@ -1570,7 +1575,7 @@ function select(i){
   if(current.axis!==undefined){ setLayer('axis',!!current.axis); axisAuto=true; } else if(axisAuto){ setLayer('axis',false); axisAuto=false; }
   applyVisibility(); markHot();
 }
-function markHot(){ hotBeads.forEach((m,i)=>{ const on=!!(current&&current.id==='n'+(i+1)); m.scale.setScalar(on?1.9:1); m.material.color.set(on?0xFF6F88:0xFFD27A); }); }
+function markHot(){ window.__cur=current; }
 function applyVisibility(){ Object.keys(layers).forEach(l=>{ layers[l].forEach(m=>m.visible=layerOn[l]); }); brainG.visible=!!(current&&current.neuro); }
 function setLayer(l,on){ layerOn[l]=on; document.querySelectorAll('[data-layer="'+l+'"]').forEach(b=>b.setAttribute('aria-pressed',String(on))); applyVisibility(); }
 document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>setLayer(b.dataset.layer,!layerOn[b.dataset.layer])));
@@ -1686,8 +1691,7 @@ function updLabels(lt,time){
   const w=canvas.clientWidth, h=canvas.clientHeight, ox=canvas.offsetLeft, oy=canvas.offsetTop;
   L.forEach((l,i)=>{ let e=lblEls[i]; if(!e){ e=document.createElement('div'); e.className='l3'; e.innerHTML='<i></i><span></span>'; lblBox.appendChild(e); lblEls[i]=e; }
     const sp=e.querySelector('span'); const txt=l.id&&DYN[l.id]?DYN[l.id]():l.t; if(sp.textContent!==txt) sp.textContent=txt;
-    e.classList.toggle('lf',!!l.left);
-    const v=root.localToWorld(V(l.p[0],l.p[1],l.p[2])).project(camera);
+    const v=root.localToWorld(V(l.p[0],l.p[1],l.p[2])).project(camera); e.classList.toggle('lf',v.x>.1);
     const vis=v.z<1&&Math.abs(v.x)<.97&&Math.abs(v.y)<.95;
     e.style.opacity=vis?1:0; e.style.transform='translate('+(ox+(v.x+1)/2*w).toFixed(1)+'px,'+(oy+(1-v.y)/2*h).toFixed(1)+'px)'; });
   for(let i=L.length;i<lblEls.length;i++) lblEls[i].style.opacity=0;
@@ -1879,6 +1883,7 @@ function frame(now){
   } else { burstMat.opacity=0; }
 
   if(roller.visible) roller.rotation.x=time*.3;
+  { const pu=(Math.sin(time*3.2)+1)/2; hotBeads.forEach((m,i)=>{ const on=!!(current&&current.id==='n'+(i+1)); const base=on?1.5:1; m.scale.setScalar(base*(1+.22*pu)); m.material.color.set(on?0xFF6F88:0xFFD27A); const h=hotHalos[i]; h.scale.setScalar(base*(1.8+1.6*pu)); h.material.opacity=.45*(1-pu)+.08; h.material.color.set(on?0xFF8FA3:0xFFE6A8); }); }
   updLabels(lt,time);
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
