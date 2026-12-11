@@ -1883,7 +1883,7 @@ function frame(now){
   } else { burstMat.opacity=0; }
 
   if(roller.visible) roller.rotation.x=time*.3;
-  { const pu=(Math.sin(time*3.2)+1)/2; hotBeads.forEach((m,i)=>{ const on=!!(current&&current.id==='n'+(i+1)); const base=on?1.5:1; m.scale.setScalar(base*(1+.22*pu)); m.material.color.set(on?0xFF6F88:0xFFD27A); const h=hotHalos[i]; h.scale.setScalar(base*(1.8+1.6*pu)); h.material.opacity=.45*(1-pu)+.08; h.material.color.set(on?0xFF8FA3:0xFFE6A8); }); }
+  { const pu=(Math.sin(time*3.2)+1)/2; hotBeads.forEach((m,i)=>{ const on=!!(current&&current.id==='n'+(i+1)); const base=on?1.5:1; const foc=!!(current&&/^n[1-8]$/.test(current.id)); const dim=foc&&!on; m.userData.f=(m.userData.f==null?1:m.userData.f)+((dim?0:1)-(m.userData.f==null?1:m.userData.f))*.08; const f=m.userData.f; m.scale.setScalar(base*(1+.22*pu)*(.45+.55*f)); m.material.opacity=.14+.84*f; m.material.color.set(on?0xFF6F88:0xFFD27A); const h=hotHalos[i]; h.scale.setScalar(base*(1.8+1.6*pu)); h.material.opacity=(.45*(1-pu)+.08)*f; h.material.color.set(on?0xFF8FA3:0xFFE6A8); }); }
   updLabels(lt,time);
   renderer.render(scene,camera);
   requestAnimationFrame(frame);
