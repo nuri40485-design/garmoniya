@@ -492,6 +492,10 @@ section{padding:clamp(56px,8vw,104px) 0}
 .deal .price .inst{padding:14px 18px;border-radius:18px;background:rgba(27,12,20,.45);border:1.5px solid rgba(245,201,122,.8)}
 .deal .price .inst b{color:var(--gold)}
 .deal .price .btn{margin-top:auto;align-self:stretch}
+/* АКЦИЯ-РАМАДАН: убрать 1 января (css) */
+.deal .price .old{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--soft);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#FF4F86;margin-bottom:-6px}
+.deal .price .promo{padding:12px 18px;border-radius:18px;background:linear-gradient(180deg,#FFE3A6,#F5C97A);color:#2B0F1A;font-weight:700}
+.deal .price .promo b{color:#2B0F1A}
 .incl{display:flex;flex-direction:column;gap:14px;padding:32px}
 .incl h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,42px);line-height:1}
 .incl li{position:relative;padding-left:32px}
@@ -511,7 +515,10 @@ section{padding:clamp(56px,8vw,104px) 0}
       <article class="card price">
         <span class="tag">Старт в любой день</span>
         <h3>Вместе</h3>
-        <p class="sum">15 000<small>₽</small></p>
+        <!-- АКЦИЯ-РАМАДАН: до 1 января вернуть строку <p class="sum">15 000<small>₽</small></p> и убрать три строки ниже -->
+        <p class="old">15 000 ₽</p>
+        <p class="sum">7 500<small>₽</small></p>
+        <p class="promo"><b>Скидка 50% к Рамадану</b> действует до 1 января.</p>
         <p>Оплата переводом, реквизиты пришлю в личных сообщениях.</p>
         <p class="inst"><b>Есть рассрочка.</b> Напиши мне, подберём удобный вариант.</p>
         <a class="btn main" href="https://t.me/umm_Adilhan" target="_blank" rel="noopener">Записаться в Telegram</a>
