@@ -136,7 +136,6 @@ section{padding:clamp(56px,8vw,104px) 0}
 <section id="znakomo">
   <div class="wrap">
     <p class="eyebrow">Знакомо?</p>
-    <h2 class="h2">Эта программа для вас, если <em>вы узнали себя</em></h2>
     <div class="pains">
       <article class="card pain"><span class="n">1</span><h3>«Утром просыпаюсь, а уже устала»</h3><ul>
         <li>Тяжесть в голове с самого утра</li><li>Шея и плечи, будто всю ночь груз таскала</li><li>К обеду ноль энергии, а впереди дети, дом и дела</li></ul></article>
@@ -491,7 +490,12 @@ section{padding:clamp(56px,8vw,104px) 0}
 .deal .price p{color:var(--pearl)}
 .deal .price .inst{padding:14px 18px;border-radius:18px;background:rgba(27,12,20,.45);border:1.5px solid rgba(245,201,122,.8)}
 .deal .price .inst b{color:var(--gold)}
+.deal .price .inst .rs{display:block;margin-bottom:6px;font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.05}
 .deal .price .btn{margin-top:auto;align-self:stretch}
+/* АКЦИЯ-РАМАДАН: убрать 1 января (css) */
+.deal .price .old{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3vw,36px);line-height:1;color:var(--soft);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:#FF4F86;margin-bottom:-6px}
+.deal .price .promo{flex:1;display:flex;align-items:center;margin-top:18px;margin-bottom:6px;padding:18px 22px;font-size:clamp(18px,1.9vw,22px);line-height:1.3;border-radius:18px;background:linear-gradient(180deg,#FFE3A6,#F5C97A);color:#2B0F1A;font-weight:700}
+.deal .price .promo b{color:#2B0F1A}
 .incl{display:flex;flex-direction:column;gap:14px;padding:32px}
 .incl h3{font-family:var(--serif);font-weight:600;font-size:clamp(30px,3.4vw,42px);line-height:1}
 .incl li{position:relative;padding-left:32px}
@@ -511,9 +515,10 @@ section{padding:clamp(56px,8vw,104px) 0}
       <article class="card price">
         <span class="tag">Старт в любой день</span>
         <h3>Вместе</h3>
-        <p class="sum">15 000<small>₽</small></p>
-        <p>Оплата переводом, реквизиты пришлю в личных сообщениях.</p>
-        <p class="inst"><b>Есть рассрочка.</b> Напишите мне, подберём удобный вариант.</p>
+        <!-- АКЦИЯ-РАМАДАН: до 1 января вернуть строку <p class="sum">15 000<small>₽</small></p> и убрать три строки ниже; также вернуть блок «Есть рассрочка / Оплата переводом» перед кнопкой, если Нури попросит -->
+        <p class="old">15 000 ₽</p>
+        <p class="sum">7 500<small>₽</small></p>
+        <p class="promo"><span><b>Скидка 50% к Рамадану</b> действует до 1 января.</span></p>
         <a class="btn main" href="https://t.me/umm_Adilhan" target="_blank" rel="noopener">Записаться в Telegram</a>
       </article>
       <article class="card incl">
