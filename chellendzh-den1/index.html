@@ -8,6 +8,13 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap">
 <style>html,body{margin:0;padding:0;background:#1C130F}img{max-width:100%}[hidden]{display:none!important}.tmr .tstop{background:rgba(244,232,210,.14)!important;color:#F4E8D2!important;box-shadow:none!important;font-size:clamp(10px,1vw,14px)!important;padding:6px 12px!important}
 #dkExit,#dkOpen{display:none!important}
+#dk #s-c-cover .h1,#dk #s-c-next .h1{background:none!important;animation:none!important;-webkit-text-fill-color:#FFE7B0!important;color:#FFE7B0!important}
+#dk{--rose-img:url(fl-roza.jpg)}
+.stage::before{background:url(fl-siren.jpg) center/cover!important;opacity:.62!important;mix-blend-mode:normal!important;filter:blur(5px) brightness(.62) saturate(1.25)}
+#dk .sl.full{background:linear-gradient(180deg,rgba(48,10,34,.55),rgba(34,8,26,.74)),url(fl-roza.jpg) center/cover!important}
+#dk #s-c-cover{background:linear-gradient(180deg,rgba(48,8,34,.30),rgba(40,6,28,.68)),url(fl-georgin.jpg) center/cover!important}
+#dk #s-c-next{background:linear-gradient(180deg,rgba(48,8,34,.34),rgba(40,6,28,.66)),url(fl-siren.jpg) center/cover!important}
+#s-c-cover .h1,#s-c-cover .byname,#s-c-cover .d-lead,#s-c-next .h1,#s-c-next .byname,#s-c-next .d-lead{text-shadow:0 2px 14px rgba(20,4,14,.95),0 0 34px rgba(20,4,14,.8)}
 </style>
 <style id="mobfix">
 /* Телефоны: панель управления и подписи на модели всегда помещаются в экран */
@@ -829,13 +836,13 @@ const ITEMS = [
  {id:'a3', num:'2', title:'Ухо — нос с хлопком', eyebrow:'Нейроразминка', meta:['30 секунд'], lay:'sit', cam:'sitHeadFront', neuro:'earnose', noNote:true,
   lead:'Между сменами рук хлопок в ладоши. Все 30 секунд считаем чистые смены.'},
  {id:'tst', sect:'Челлендж · Голова и шея', num:'3', title:'Проверка: поворот головы', eyebrow:'До и после', meta:['вправо и влево'], lay:'sit', cam:'sitHeadFront', eyes:1, cyc:12, noNodes:1, noNote:true,
-  hd:(u,ph)=>({ty:-.95*TWA(u), eye:0}),
+  hd:(u,ph)=>({ty:.95*TWA(u), eye:0}),
   lead:'Медленно поверните голову вправо до удобного места и запомните, докуда дошёл взгляд. Потом влево.'},
- {id:'ey1', num:'4', title:'Только глаза', eyebrow:'Глаза и шея', meta:['по 10 секунд'], lay:'sit', cam:'eyeCam', eyes:1, cyc:28, parts:['subocc'], noNodes:1, noNote:true,
-  hd:(u,ph)=>({eye:-TWA(u)}),
+ {id:'ey1', orb:1, num:'4', title:'Только глаза', eyebrow:'Глаза и шея', meta:['по 10 секунд'], lay:'sit', cam:'eyeCam', eyes:1, cyc:28, parts:['subocc'], noNodes:1, noNote:true,
+  hd:(u,ph)=>({eye:TWA(u)}),
   lead:'Голова неподвижна. Глаза медленно вправо, держим. В центр, поморгали. Потом влево.'},
- {id:'ey2', num:'5', title:'Глаза в одну сторону, голова в другую', eyebrow:'Глаза и шея', meta:['по 3 раза'], lay:'sit', cam:'eyeCam2', eyes:1, cyc:10, parts:['subocc','scm'], noNodes:1, noNote:true,
-  hd:(u,ph)=>{ const w=TRAP(u,.35,.25), s=(ph%2)?-1:1; return {eye:-s*w, ty:s*.42*w}; },
+ {id:'ey2', orb:1, num:'5', title:'Глаза в одну сторону, голова в другую', eyebrow:'Глаза и шея', meta:['по 3 раза'], lay:'sit', cam:'eyeCam2', eyes:1, cyc:10, parts:['subocc','scm'], noNodes:1, noNote:true,
+  hd:(u,ph)=>{ const w=TRAP(u,.35,.25), s=(ph%2)?-1:1; return {eye:s*w, ty:-s*.42*w}; },
   lead:'На вдохе глаза вправо, а голова очень медленно чуть влево. На выдохе в центр.'},
 ];
 
@@ -1010,16 +1017,16 @@ const skullMeshes=[];
   const hs=new T.Mesh(new T.SphereGeometry(.1,40,28),skinMat); hs.scale.set(.86,1.1,1.02); hs.position.copy(HP(V(0,1.592,.012))); hs.renderOrder=10; tag(hs,'skin'); headPivot.add(hs);
 }
 const brainG=new T.Group(); headPivot.add(brainG); brainG.visible=false;
-const eyeG=new T.Group(); headPivot.add(eyeG); eyeG.visible=false; const irises=[];
-sym(s=>{ const c=HP(V(s*.031,1.606,.097));
-  const w=new T.Mesh(new T.SphereGeometry(.019,28,18),new T.MeshBasicMaterial({color:0xFFF8EC})); w.scale.set(1.25,.82,.6); w.position.copy(c); w.renderOrder=40; eyeG.add(w);
-  const g=new T.Group(); g.position.copy(c);
-  const ir=new T.Mesh(new T.SphereGeometry(.0095,20,14),new T.MeshBasicMaterial({color:0x3B2416})); ir.position.z=.012; ir.scale.z=.45; ir.renderOrder=41; g.add(ir);
-  const gl=new T.Mesh(new T.SphereGeometry(.0024,8,6),new T.MeshBasicMaterial({color:0xffffff})); gl.position.set(.003,.003,.0175); gl.renderOrder=42; g.add(gl);
-  eyeG.add(g); irises.push(g);
-});
 let eyeNow=0;
-{ const n=new T.Mesh(new T.SphereGeometry(.011,18,12),new T.MeshBasicMaterial({color:0xF2CDBF})); n.scale.set(.85,1.5,1.25); n.position.copy(HP(V(0,1.575,.1))); n.renderOrder=40; eyeG.add(n); }
+const gold=new T.MeshBasicMaterial({color:0xFFC94D});
+const arrowG=new T.Group(); headPivot.add(arrowG); arrowG.visible=false; arrowG.userData.keep=true;
+{ const st=new T.Mesh(new T.CylinderGeometry(.006,.006,.07,12),gold); st.rotation.x=Math.PI/2; st.position.copy(HP(V(0,1.66,.135)));
+  const tip=new T.Mesh(new T.ConeGeometry(.018,.038,20),gold); tip.rotation.x=Math.PI/2; tip.position.copy(HP(V(0,1.66,.188))); arrowG.add(st,tip); }
+const orbG=new T.Group(); root.add(orbG); orbG.visible=false;
+const orb=new T.Mesh(new T.SphereGeometry(.022,24,18),gold); orbG.add(orb);
+orb.add(new T.Mesh(new T.SphereGeometry(.038,24,18),new T.MeshBasicMaterial({color:0xFFE09A,transparent:true,opacity:.35,depthWrite:false})));
+for(let i=-5;i<=5;i++){ const d=new T.Mesh(new T.SphereGeometry(.0045,8,6),gold); d.position.set(i*.028,1.6,.24); orbG.add(d); }
+
 const hemis=[], halos=[];
 const PEARL=new T.Color(0xF3E3E3);
 sym(s=>{
@@ -1620,7 +1627,7 @@ const LEGPOSE={
 
 /* ================= CAMERA ================= */
 const CAMS={
-  eyeCam:{t:[0,1.22,.08],yaw:0,pitch:.02,dist:.78}, eyeCam2:{t:[0,1.2,.08],yaw:.12,pitch:.04,dist:1.05},
+  eyeCam:{t:[0,1.25,.1],yaw:0,pitch:.02,dist:1.35}, eyeCam2:{t:[0,1.22,.1],yaw:0,pitch:.04,dist:1.45},
   front:{t:[0,.9,0],yaw:0,pitch:.05,dist:4.1}, side:{t:[0,.9,0],yaw:Math.PI/2,pitch:.05,dist:4.1}, backfull:{t:[0,.9,0],yaw:Math.PI,pitch:.08,dist:4.1},
   full:{t:[0,.88,0],yaw:.5,pitch:.1,dist:4}, cross3q:{t:[0,1.0,.05],yaw:.75,pitch:.1,dist:2.9},
   headFront:{t:[0,1.42,.08],yaw:.4,pitch:.05,dist:1.6}, eight:{t:[0,1.35,.2],yaw:.9,pitch:.12,dist:2},
@@ -1942,7 +1949,8 @@ function frame(now){
   let spA=(current&&current.spineA)||0; if(anim==='breath'&&current&&current.spineBr) spA+=current.spineBr*bs; let catD=0; if(anim==='cat'&&!reduceMotion){ const kc=Math.sin(lt*Math.PI*2/8); if(kc>0){ spA=-.4*kc; catD=.55*kc; } else { spA=.55*(-kc); catD=-.85*(-kc); } } /* кошка: спина дугой вверх на выдохе и мягкий прогиб на вдохе, плечи остаются над ладонями */
   let HD=null; if(current&&current.hd&&window.__nu.run){ const N=window.__nu; HD=current.hd((Math.max(0,performance.now()/1000-N.t0)/current.cyc)%1,N.phase); }
   if(HD&&HD.th) neckTh+=HD.th;
-  eyeG.visible=!!(current&&current.eyes); eyeNow+=(((HD&&HD.eye)||0)-eyeNow)*Math.min(1,dt*6); irises.forEach(g=>g.position.x+=0); irises.forEach(g=>{ g.children[0].position.x=eyeNow*.0125; g.children[1].position.x=eyeNow*.0125+.003; });
+  arrowG.visible=!!(current&&current.eyes); orbG.visible=!!(current&&current.orb); eyeNow+=(((HD&&HD.eye)||0)-eyeNow)*Math.min(1,dt*6); orb.position.set(eyeNow*.14,1.6,.24);
+  headPivot.children.forEach(c=>{ const g=c.geometry&&c.geometry.parameters; if(c===skullMeshes[0]||c.userData.keep||(g&&g.radius===.1)) return; c.traverse(o=>o.layers.set(1)); });
   { const kz=Math.min(1,dt*7); BD.tz+=(((HD&&HD.tz)||0)-BD.tz)*kz; BD.ty+=(((HD&&HD.ty)||0)-BD.ty)*kz; }
   const kb=Math.min(1,dt*7); BD.curN+=(neckTh-BD.curN)*kb; BD.cur+=(spA-BD.cur)*kb; BD.dm+=((((current&&current.spineD)||0)+catD)-BD.dm)*kb; neckTh=BD.curN; const spineNow=(Math.abs(BD.cur)<1e-4&&Math.abs(BD.dm)<1e-4)?0:BD.cur; bendBody(Math.abs(neckTh)<1e-4?0:neckTh,spineNow);
   headPivot.position.copy(BD.H0); { const Pp=BD.pv.clone(); bdSpine(Pp,spineNow); bdSpine(headPivot.position,spineNow); if(neckTh) bdRot(headPivot.position,Pp,neckTh); if(BD.tz) bdRotZ(headPivot.position,Pp,BD.tz); if(BD.ty) bdRotY(headPivot.position,Pp,BD.ty); }
@@ -2077,7 +2085,7 @@ const STEPS=[
  {p:2,kind:'atlas',atlas:'a2',demo:1,timer:'en1',cap:'Нос — ухо · просто меняем руки',q:'Правая рука на нос, левая на правое ухо. И наоборот'},
  {p:3,kind:'atlas',atlas:'a3',demo:1,timer:'en2',cap:'Нос — ухо · между сменами хлопок',q:'Не спешим, путаться можно'},
  {p:4,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ДО · поворот вправо, потом влево',q:'Запомните, докуда дошёл взгляд и где тянет'},
- {p:5,kind:'atlas',atlas:'ey1',demo:1,timer:'ey1',cap:'Голова неподвижна · двигаются только глаза',q:'Вправо и держим, в центр, поморгали, влево. Подбородок можно придержать пальцами'},
+ {p:5,kind:'atlas',atlas:'ey1',demo:1,timer:'ey1',cap:'Голова неподвижна · глаза идут за огоньком',q:'Вправо и держим, в центр, поморгали, влево. Подбородок можно придержать пальцами'},
  {p:6,kind:'atlas',atlas:'ey2',demo:1,timer:'ey2',cap:'Вдох: глаза в одну сторону, голова чуть в другую',q:'Выдох: всё в центр. Движение маленькое и медленное',warn:1},
  {p:7,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ПОСЛЕ · снова вправо и влево',q:'Докуда дошёл взгляд теперь?'},
  {p:8,kind:'full',el:'s-c-after'},
