@@ -9,12 +9,12 @@
 <style>html,body{margin:0;padding:0;background:#1C130F}img{max-width:100%}[hidden]{display:none!important}.tmr .tstop{background:rgba(244,232,210,.14)!important;color:#F4E8D2!important;box-shadow:none!important;font-size:clamp(10px,1vw,14px)!important;padding:6px 12px!important}
 #dkExit,#dkOpen{display:none!important}
 #dk #s-c-cover .h1,#dk #s-c-next .h1{background:none!important;animation:none!important;-webkit-text-fill-color:#FFE7B0!important;color:#FFE7B0!important}
-#dk{--rose-img:url(fl-roza.jpg)}
-.stage::before{background:url(fl-siren.jpg) center/cover!important;opacity:.62!important;mix-blend-mode:normal!important;filter:blur(5px) brightness(.62) saturate(1.25)}
-#dk .sl.full{background:linear-gradient(180deg,rgba(48,10,34,.55),rgba(34,8,26,.74)),url(fl-roza.jpg) center/cover!important}
-#dk #s-c-cover{background:linear-gradient(180deg,rgba(48,8,34,.30),rgba(40,6,28,.68)),url(fl-georgin.jpg) center/cover!important}
-#dk #s-c-next{background:linear-gradient(180deg,rgba(48,8,34,.34),rgba(40,6,28,.66)),url(fl-siren.jpg) center/cover!important}
-#s-c-cover .h1,#s-c-cover .byname,#s-c-cover .d-lead,#s-c-next .h1,#s-c-next .byname,#s-c-next .d-lead{text-shadow:0 2px 14px rgba(20,4,14,.95),0 0 34px rgba(20,4,14,.8)}
+#dk #s-c-cover{background:linear-gradient(180deg,rgba(40,8,28,0.18),rgba(30,6,20,0.62)),url(s1.jpg) center/cover!important}
+#dk #s-c-why{background:linear-gradient(180deg,rgba(40,8,28,0.45),rgba(30,6,20,0.66)),url(s2.jpg) center 35%/cover!important}
+#dk #s-c-safe{background:linear-gradient(180deg,rgba(40,8,28,0.34),rgba(30,6,20,0.62)),url(s3.jpg) center 45%/cover!important}
+#dk #s-c-after{background:linear-gradient(180deg,rgba(40,8,28,0.4),rgba(30,6,20,0.66)),url(s4.jpg) center 35%/cover!important}
+#dk #s-c-next{background:linear-gradient(180deg,rgba(40,8,28,0.24),rgba(30,6,20,0.64)),url(s5.jpg) center/cover!important}
+#s-c-why .h1,#s-c-after .h1,#s-c-cover .h1,#s-c-cover .byname,#s-c-cover .d-lead,#s-c-next .h1,#s-c-next .byname,#s-c-next .d-lead{text-shadow:0 2px 14px rgba(20,4,14,.95),0 0 34px rgba(20,4,14,.8)}
 </style>
 <style id="mobfix">
 /* Телефоны: панель управления и подписи на модели всегда помещаются в экран */
@@ -753,6 +753,16 @@ body.dk-run .vstart.on{display:grid}
     <p class="d-lead" style="max-width:38ch">Мини-челлендж · день первый<br>5 минут для себя</p>
   </section>
 
+  <section class="sl full rosebg2 ctr" id="s-c-why">
+    <div class="kick">Зачем это нам</div>
+    <h2 class="h1" style="font-size:clamp(28px,4.2vw,70px)">Глаза и шея <span class="gold">работают вместе</span></h2>
+    <div class="whylist">
+      <div class="w" style="--cc:rgba(237,180,172,.55)"><b>1</b><span>Нос — ухо: <em>внимание и координация</em>, переключаемся с дел на себя</span></div>
+      <div class="w" style="--cc:rgba(155,187,134,.55)"><b>2</b><span>Глаза: отдых от <em>телефона и близкого расстояния</em></span></div>
+      <div class="w" style="--cc:rgba(230,196,142,.55)"><b>3</b><span>Глаза вместе с головой: мягко <em>будим шею</em> и мышцы под затылком, потом проверяем поворот</span></div>
+    </div>
+  </section>
+
   <section class="sl full warnbg ctr" id="s-c-safe">
     <div class="kick" style="color:#FFB3B8">Сначала бережно</div>
     <div class="wcard ">
@@ -760,7 +770,7 @@ body.dk-run .vstart.on{display:grid}
       <ul>
         <li><b>✓</b>Сядьте ровно, плечи опустите, дышите спокойно</li>
         <li><b>×</b>Шею не крутим через боль и хруст не ищем</li>
-        <li><b>!</b>Проблемы с шеей, глазами или давлением, недавняя операция: сначала спросите врача</li>
+        
       </ul>
       <div class="sig"><div>боль</div><div>головокружение</div><div>тошнота</div><div>потемнение в глазах</div></div>
       <div class="wnote">По любому из этих сигналов сразу останавливаемся.</div>
@@ -839,7 +849,7 @@ const ITEMS = [
   hd:(u,ph)=>({ty:.95*TWA(u), eye:0}),
   lead:'Медленно поверните голову вправо до удобного места и запомните, докуда дошёл взгляд. Потом влево.'},
  {id:'ey1', orb:1, num:'4', title:'Только глаза', eyebrow:'Глаза и шея', meta:['по 10 секунд'], lay:'sit', cam:'eyeCam', eyes:1, cyc:28, parts:['subocc'], noNodes:1, noNote:true,
-  hd:(u,ph)=>({eye:TWA(u)}),
+  hd:(u,ph)=>{ const e=ph?[1,0,-1,0][ph%4]:(u*28<10?1:0); return {eye:e, blink:e===0}; },
   lead:'Голова неподвижна. Глаза медленно вправо, держим. В центр, поморгали. Потом влево.'},
  {id:'ey2', orb:1, num:'5', title:'Глаза в одну сторону, голова в другую', eyebrow:'Глаза и шея', meta:['по 3 раза'], lay:'sit', cam:'eyeCam2', eyes:1, cyc:10, parts:['subocc','scm'], noNodes:1, noNote:true,
   hd:(u,ph)=>{ const w=TRAP(u,.35,.25), s=(ph%2)?-1:1; return {eye:s*w, ty:-s*.42*w}; },
@@ -1949,7 +1959,7 @@ function frame(now){
   let spA=(current&&current.spineA)||0; if(anim==='breath'&&current&&current.spineBr) spA+=current.spineBr*bs; let catD=0; if(anim==='cat'&&!reduceMotion){ const kc=Math.sin(lt*Math.PI*2/8); if(kc>0){ spA=-.4*kc; catD=.55*kc; } else { spA=.55*(-kc); catD=-.85*(-kc); } } /* кошка: спина дугой вверх на выдохе и мягкий прогиб на вдохе, плечи остаются над ладонями */
   let HD=null; if(current&&current.hd&&window.__nu.run){ const N=window.__nu; HD=current.hd((Math.max(0,performance.now()/1000-N.t0)/current.cyc)%1,N.phase); }
   if(HD&&HD.th) neckTh+=HD.th;
-  arrowG.visible=!!(current&&current.eyes); orbG.visible=!!(current&&current.orb); eyeNow+=(((HD&&HD.eye)||0)-eyeNow)*Math.min(1,dt*6); orb.position.set(eyeNow*.14,1.6,.24);
+  arrowG.visible=!!(current&&current.eyes); orbG.visible=!!(current&&current.orb); eyeNow+=(((HD&&HD.eye)||0)-eyeNow)*Math.min(1,dt*6); orb.position.set(eyeNow*.14,1.6,.24); orb.scale.setScalar(HD&&HD.blink?1+.45*Math.abs(Math.sin(performance.now()/260)):1);
   headPivot.children.forEach(c=>{ const g=c.geometry&&c.geometry.parameters; if(c===skullMeshes[0]||c.userData.keep||(g&&g.radius===.1)) return; c.traverse(o=>o.layers.set(1)); });
   { const kz=Math.min(1,dt*7); BD.tz+=(((HD&&HD.tz)||0)-BD.tz)*kz; BD.ty+=(((HD&&HD.ty)||0)-BD.ty)*kz; }
   const kb=Math.min(1,dt*7); BD.curN+=(neckTh-BD.curN)*kb; BD.cur+=(spA-BD.cur)*kb; BD.dm+=((((current&&current.spineD)||0)+catD)-BD.dm)*kb; neckTh=BD.curN; const spineNow=(Math.abs(BD.cur)<1e-4&&Math.abs(BD.dm)<1e-4)?0:BD.cur; bendBody(Math.abs(neckTh)<1e-4?0:neckTh,spineNow);
@@ -2078,23 +2088,24 @@ const cap=document.getElementById('dkCap'), qm=document.getElementById('dkQ'), c
 const pcBtn=document.getElementById('dkPiece'), pgEl=document.getElementById('dkPg');
 const $=id=>document.getElementById(id);
 const LN=0;                                   // номер этого урока в дневнике
-const PIECES=['Начало','Бережно','Нос — ухо','Нос — ухо с хлопком','Проверка · до','Только глаза','Глаза и голова','Проверка · после','Что изменилось','Завтра'];
+const PIECES=['Начало','Зачем это','Бережно','Нос — ухо','Нос — ухо с хлопком','Проверка · до','Только глаза','Глаза и голова','Проверка · после','Что изменилось','Завтра'];
 const STEPS=[
  {p:0,kind:'full',el:'s-c-cover'},
- {p:1,kind:'full',el:'s-c-safe'},
- {p:2,kind:'atlas',atlas:'a2',demo:1,timer:'en1',cap:'Нос — ухо · просто меняем руки',q:'Правая рука на нос, левая на правое ухо. И наоборот'},
- {p:3,kind:'atlas',atlas:'a3',demo:1,timer:'en2',cap:'Нос — ухо · между сменами хлопок',q:'Не спешим, путаться можно'},
- {p:4,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ДО · поворот вправо, потом влево',q:'Запомните, докуда дошёл взгляд и где тянет'},
- {p:5,kind:'atlas',atlas:'ey1',demo:1,timer:'ey1',cap:'Голова неподвижна · глаза идут за огоньком',q:'Вправо и держим, в центр, поморгали, влево. Подбородок можно придержать пальцами'},
- {p:6,kind:'atlas',atlas:'ey2',demo:1,timer:'ey2',cap:'Вдох: глаза в одну сторону, голова чуть в другую',q:'Выдох: всё в центр. Движение маленькое и медленное',warn:1},
- {p:7,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ПОСЛЕ · снова вправо и влево',q:'Докуда дошёл взгляд теперь?'},
- {p:8,kind:'full',el:'s-c-after'},
- {p:9,kind:'full',el:'s-c-next'}
+ {p:1,kind:'full',el:'s-c-why'},
+ {p:2,kind:'full',el:'s-c-safe'},
+ {p:3,kind:'atlas',atlas:'a2',demo:1,timer:'en1',cap:'Нос — ухо · просто меняем руки',q:'Правая рука на нос, левая на правое ухо. И наоборот'},
+ {p:4,kind:'atlas',atlas:'a3',demo:1,timer:'en2',cap:'Нос — ухо · между сменами хлопок',q:'Не спешим, путаться можно'},
+ {p:5,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ДО · поворот вправо, потом влево',q:'Запомните, докуда дошёл взгляд и где тянет'},
+ {p:6,kind:'atlas',atlas:'ey1',timer:'ey1',cap:'Голова неподвижна · глаза идут за огоньком',q:'Вправо до 10 · в центр, поморгали · влево до 10 · в центр, поморгали'},
+ {p:7,kind:'atlas',atlas:'ey2',demo:1,timer:'ey2',cap:'Вдох: глаза в одну сторону, голова чуть в другую',q:'Выдох: всё в центр. Движение маленькое и медленное',warn:1},
+ {p:8,kind:'atlas',atlas:'tst',demo:1,cap:'Проверка ПОСЛЕ · снова вправо и влево',q:'Докуда дошёл взгляд теперь?'},
+ {p:9,kind:'full',el:'s-c-after'},
+ {p:10,kind:'full',el:'s-c-next'}
 ];
 /* ===== таймеры: [секунды, подпись, {g: пауза после, gl: подпись паузы}] ===== */
 const TIMERS={
- ey1:[[30,'Глаза вправо и влево']],
- ey2:[[30,'Глаза вправо, голова чуть влево · 3 раза',{g:5,gl:'Теперь в другую сторону'}],[30,'Глаза влево, голова чуть вправо · 3 раза']],
+ ey1:[[10,'Глаза вправо · считаем до 10',{g:0}],[4,'В центр · поморгали',{g:0}],[10,'Глаза влево · считаем до 10',{g:0}],[4,'В центр · поморгали']],
+ ey2:[[30,'Глаза вправо, голова чуть влево · 3 раза',{g:5,gl:'Поморгали. Теперь в другую сторону'}],[30,'Глаза влево, голова чуть вправо · 3 раза']],
  ring:[[60,'Колечко · обе руки, без счёта']],
  en1:[[30,'Нос — ухо, меняем руки']],
  en2:[[30,'Считаем чистые смены']],
